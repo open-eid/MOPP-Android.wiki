@@ -10,7 +10,6 @@ String language = "ENG";
 String signingProfile = "LT";
 String signatureId = "S0";
 List<DataFileDto> dataFiles = null;
-String accessTokenPass = null;
 
 BroadcastReceiver receiver = new BroadcastReceiver() {
     @Override
@@ -73,8 +72,8 @@ request.setDatafiles(dataFiles);
 // create and start the Mobile-ID service
 android.content.Intent intent = new Intent(context, MobileSignService.class);
 intent.putExtra(MobileSignConstants.CREATE_SIGNATURE_REQUEST, MobileCreateSignatureRequest.toJson(request));
-intent.putExtra(MobileSignConstants.ACCESS_TOKEN_PASS, accessTokenPass);
-intent.putExtra(MobileSignConstants.ACCESS_TOKEN_PATH, "/path/to/access/certificates/");
+intent.putExtra(ACCESS_TOKEN_PASS, SignLib.accessTokenPass());
+intent.putExtra(ACCESS_TOKEN_PATH, SignLib.accessTokenPath());
 context.startService(intent);
 
 // stop listening for Mobile-ID results, call this in onDestroy for example
