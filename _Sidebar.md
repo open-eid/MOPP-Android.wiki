@@ -5,4 +5,5 @@
   * [smart-card-reader-lib](smart‐card‐reader‐lib)
   * [mobile-id-lib](mobile‐id‐lib)
   * [common-lib](common‐lib)
+* [Updating libdigidocpp](Updating-libdigidocpp)
 * [API documentation](https://open-eid.github.io/MOPP-Android)
