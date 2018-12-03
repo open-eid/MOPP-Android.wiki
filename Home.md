@@ -30,7 +30,7 @@ Code is organized in packages by feature:
 
 Several modules are being developed along with the mobile application that can be used separately.
 
-[[https://github.com/open-eid/MOPP-Android/blob/develop/docs/images/mopp-overview.png|Relationships between application, modules and libraries]]
+[[https://github.com/open-eid/MOPP-Android/blob/master/docs/images/mopp-overview.png|Relationships between application, modules and libraries]]
 
 - [[sign-lib|sign‐lib]]
 - [[crypto-lib|crypto‐lib]]
