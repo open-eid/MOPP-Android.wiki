@@ -15,7 +15,7 @@ public void onCreate() {
 #### Creating a new container
 
 ```java
-File containerFile = new File("path-to-new-container.bdoc");
+File containerFile = new File("path-to-new-container.asice");
 ImmutableList<File> dataFiles = ...;
 try {
     SignedContainer container = SignedContainer.create(containerFile, dataFiles);

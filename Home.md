@@ -35,6 +35,7 @@ Several modules are being developed along with the mobile application that can b
 - [[sign-lib|sign‐lib]]
 - [[crypto-lib|crypto‐lib]]
 - [[id-card-lib|id‐card‐lib]]
+- [[configuration-lib|configuration-lib]]
 - [[smart-card-reader-lib|smart‐card‐reader‐lib]]
 - [[mobile-id-lib|mobile‐id‐lib]]
 - [[common-lib|common‐lib]]
