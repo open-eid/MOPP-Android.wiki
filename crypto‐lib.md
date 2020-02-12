@@ -11,7 +11,7 @@ RecipientRepository recipientRepository = new RecipientRepository();
 // search by personal code
 ImmutableList<Certificate> recipients = recipientRepository.query("37101010021");
 // search by common name (CN), wildcards are automatically added
-ImmutableList<Certificate> recipients = recipientRepository.query("lhv");
+ImmutableList<Certificate> recipients = recipientRepository.query("ria");
 ```
 
 #### Parsing CDOC files
