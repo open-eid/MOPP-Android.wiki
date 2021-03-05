@@ -29,7 +29,7 @@ Code is organized in packages by feature:
 ***
 
 ### Developing
-The application uses "[[FLAG_SECURE|https://developer.android.com/reference/android/view/WindowManager.LayoutParams#FLAG_SECURE]]" flag, to prevent window content to be shown on screenshots and video recordings. When developing the software, please use the FLAG_SECURE when creating new screens. More info about FLAG_SECURE window leaks is [[here|https://commonsware.com/blog/2016/06/06/psa-flag-secure-window-leaks.html]]
+The application uses [[FLAG_SECURE|https://developer.android.com/reference/android/view/WindowManager.LayoutParams#FLAG_SECURE]] flag, to prevent window content to be shown on screenshots and video recordings. When developing the software, please use the FLAG_SECURE when creating new screens. More info about FLAG_SECURE window leaks is [[here|https://commonsware.com/blog/2016/06/06/psa-flag-secure-window-leaks.html]]
 
 ## Modules
 
