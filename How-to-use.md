@@ -1,5 +1,5 @@
 # How to use it
-* Take a look at how to [manage containers](https://github.com/open-eid/MOPP-Android/wiki/Managing-containers)
+* Take a look at how to [manage containers](https://github.com/open-eid/MOPP-Android/wiki/Managing-containers-(sign-lib))
 * See the [MOPP-Android API](https://open-eid.github.io/MOPP-Android) description
 * Explore the [Wiki](https://github.com/open-eid/MOPP-Android/wiki) section
 * Download the latest [release](https://github.com/open-eid/MOPP-Android/releases)
@@ -47,9 +47,9 @@
 
 # Documentation
 * [MOPP-Android API](https://open-eid.github.io/MOPP-Android)
-* [Managing containers](https://github.com/open-eid/MOPP-Android/wiki/Managing-containers)
-* [Working with card readers](https://github.com/open-eid/MOPP-Android/wiki/Working-with-card-readers)
-* [Crypto actions](https://github.com/open-eid/MOPP-Android/wiki/crypto-lib)
+* [Managing containers](https://github.com/open-eid/MOPP-Android/wiki/Managing-containers-(sign-lib))
+* [Working with card readers](https://github.com/open-eid/MOPP-Android/wiki/Working-with-card-readers-(smart‐card‐reader‐lib))
+* [Crypto actions](https://github.com/open-eid/MOPP-Android/wiki/Crypto-actions-(crypto‐lib))
 * [Wiki](https://github.com/open-eid/MOPP-Android/wiki)
 * [Architecture of ID-software](http://open-eid.github.io)
 * [Digital signature formats](https://www.id.ee/en/rubriik/digital-signing)
@@ -62,7 +62,7 @@
 * Android 6+ (API Level 23)
 * Gradle 5.5 with Android Gradle plugin version 3.4.2
 * Internet access to external verification services
- * OCSP (Online Certificate Status Protocol) - http://ocsp.sk.ee
- * EU List of eIDAS Trusted Lists (LOTL) - https://ec.europa.eu/tools/lotl/eu-lotl.xml
- * EE Trusted list - https://sr.riik.ee/tsl/estonian-tsl.xml (other countries' TSL files can also be used to verify signatures. All countries' TSL file URLs can be found in EU List of eIDAS Trusted Lists (LOTL))
- * TSA (Time Stamping Authority) - http://tsa.sk.ee
+  * OCSP (Online Certificate Status Protocol) - http://ocsp.sk.ee
+  * EU List of eIDAS Trusted Lists (LOTL) - https://ec.europa.eu/tools/lotl/eu-lotl.xml
+  * EE Trusted list - https://sr.riik.ee/tsl/estonian-tsl.xml (other countries' TSL files can also be used to verify signatures. All countries' TSL file URLs can be found in EU List of eIDAS Trusted Lists (LOTL))
+  * TSA (Time Stamping Authority) - http://tsa.sk.ee
