@@ -37,11 +37,11 @@ Several modules are being developed along with the mobile application that can b
 
 [[https://github.com/open-eid/MOPP-Android/blob/master/docs/images/mopp-overview.png|Relationships between application, modules and libraries]]
 
-- [[sign-lib|Managing-containers-(sign-lib)]]
-- [[crypto-lib|Crypto-actions-(crypto‐lib)]]
+- [[Managing containers|Managing-containers-(sign‐lib)]]
+- [[Crypto actions|Crypto-actions-(crypto‐lib)]]
+- [[Working with card readers|Working-with-card-readers-(smart‐card‐reader‐lib)]]
 - [[id-card-lib|id‐card‐lib]]
 - [[configuration-lib|configuration-lib]]
-- [[smart-card-reader-lib|Working-with-card-readers-(smart‐card‐reader‐lib)]]
 - [[mobile-id-lib|mobile‐id‐lib]]
 - [[smart-id-lib|smart‐id‐lib]]
 - [[common-lib|common‐lib]]

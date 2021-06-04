@@ -1,7 +1,7 @@
 * [Home](Home)
   * [Building source code with Android Studio](Building-source-code-with-Android-Studio)
   * [How to use](How-to-use)
-  * [Managing containers](Managing-containers-(sign-lib))
+  * [Managing containers](Managing-containers-(sign‐lib))
   * [Crypto actions](Crypto-actions-(crypto‐lib))
   * [Working with card readers](Working-with-card-readers-(smart‐card‐reader‐lib))
   * [id-card-lib](id‐card‐lib)
