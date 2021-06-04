@@ -43,4 +43,5 @@ Several modules are being developed along with the mobile application that can b
 - [[configuration-lib|configuration-lib]]
 - [[smart-card-reader-lib|smart‐card‐reader‐lib]]
 - [[mobile-id-lib|mobile‐id‐lib]]
+- [[smart-id-lib|smart‐id‐lib]]
 - [[common-lib|common‐lib]]

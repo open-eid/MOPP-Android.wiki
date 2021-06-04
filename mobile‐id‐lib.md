@@ -3,79 +3,118 @@ Android service for signing with Mobile-ID.
 #### Example usage of the `MobileSignService`
 
 ```java
-Context context = null;
-String personalCode = null;
-String phoneNo = null;
-String language = "ENG";
-String signingProfile = "LT";
-String signatureId = "S0";
-List<DataFileDto> dataFiles = null;
+public final class MobileIdService implements ObservableOnSubscribe<MobileIdResponse> {
 
-BroadcastReceiver receiver = new BroadcastReceiver() {
-    @Override
-    public void onReceive(Context context, Intent intent) {
-        switch (intent.getStringExtra(MobileSignConstants.MID_BROADCAST_TYPE_KEY)) {
-            case MobileSignConstants.SERVICE_FAULT:
-                ServiceFault fault = ServiceFault
-                        .fromJson(intent.getStringExtra(MobileSignConstants.SERVICE_FAULT));
-                // show service fault error message
-                break;
-            case MobileSignConstants.CREATE_SIGNATURE_CHALLENGE:
-                MobileCreateSignatureResponse challenge = MobileCreateSignatureResponse
-                        .fromJson(intent.getStringExtra(MobileSignConstants.CREATE_SIGNATURE_CHALLENGE));
-                String challengeCode = challenge.getChallengeID();
-                // show challenge to the user
-                break;
-            case MobileSignConstants.CREATE_SIGNATURE_STATUS:
-                GetMobileCreateSignatureStatusResponse status =
-                        GetMobileCreateSignatureStatusResponse.fromJson(
-                                intent.getStringExtra(MobileSignConstants.CREATE_SIGNATURE_STATUS));
-                switch (status.getStatus()) {
-                    case OUTSTANDING_TRANSACTION:
-                        GetMobileCreateSignatureStatusResponse.ProcessStatus processStatus =
-                                status.getStatus();
-                        // show appropriate status message to the user
+private final Navigator navigator;
+private final SignedContainer container;
+private final LocalBroadcastManager broadcastManager;
+private final String uuid;
+private final String personalCode;
+private final String phoneNo;
+
+public MobileIdOnSubscribe(Navigator navigator, SignedContainer container, String uuid, String personalCode, String phoneNo) {
+    this.navigator = navigator;
+    this.container = container;
+    this.broadcastManager = LocalBroadcastManager.getInstance(navigator.activity());
+    this.uuid = uuid;
+    this.personalCode = personalCode;
+    this.phoneNo = phoneNo;
+}
+
+@Override
+    public void subscribe(ObservableEmitter<MobileIdResponse> emitter) {
+        BroadcastReceiver receiver = new BroadcastReceiver() {
+            @Override
+            public void onReceive(Context context, Intent intent) {
+                switch (intent.getStringExtra(MID_BROADCAST_TYPE_KEY)) {
+                    case SERVICE_FAULT:
+                        RESTServiceFault fault = RESTServiceFault
+                                .fromJson(intent.getStringExtra(SERVICE_FAULT));
+                        if (fault.getStatus() != null) {
+                            emitter.onError(MobileIdMessageException
+                                    .create(navigator.activity(), fault.getStatus()));
+                        } else {
+                            emitter.onError(MobileIdMessageException
+                                    .create(navigator.activity(), fault.getResult()));
+                        }
                         break;
-                    case SIGNATURE:
-                        String signature = status.getSignature();
-                        // signature received successfully
+                    case CREATE_SIGNATURE_CHALLENGE:
+                        String challenge =
+                                intent.getStringExtra(CREATE_SIGNATURE_CHALLENGE);
+                        emitter.onNext(MobileIdResponse.challenge(challenge));
                         break;
-                    default:
-                        GetMobileCreateSignatureStatusResponse.ProcessStatus errorStatus =
-                                status.getStatus();
-                        // show error message to the user
+                    case CREATE_SIGNATURE_STATUS:
+                        MobileIdServiceResponse status =
+                                MobileIdServiceResponse.fromJson(
+                                        intent.getStringExtra(CREATE_SIGNATURE_STATUS));
+                        switch (status.getStatus()) {
+                            case USER_CANCELLED:
+                                emitter.onNext(MobileIdResponse.status(status.getStatus()));
+                                break;
+                            case OK:
+                                emitter.onNext(MobileIdResponse.signature(status.getSignature()));
+                                emitter.onNext(MobileIdResponse.success(container));
+                                emitter.onComplete();
+                                break;
+                            default:
+                                emitter.onError(MobileIdMessageException
+                                        .create(navigator.activity(), status.getStatus()));
+                                break;
+                        }
                         break;
                 }
-                break;
-        }
+            }
+        };
+
+        broadcastManager.registerReceiver(receiver, new IntentFilter(MID_BROADCAST_ACTION));
+        emitter.setCancellable(() -> broadcastManager.unregisterReceiver(receiver));
+        
+        ConfigurationProvider configurationProvider =
+                ((Application) navigator.activity().getApplication()).getConfigurationProvider();
+        String displayMessage = navigator.activity()
+                .getString(R.string.signature_update_mobile_id_display_message);
+        MobileCreateSignatureRequest request = MobileCreateSignatureRequestHelper
+                .create(container, uuid, configurationProvider.getMidRestUrl(),
+                        configurationProvider.getMidSkRestUrl(), personalCode, phoneNo, displayMessage);
+
+        android.content.Intent intent = new Intent(navigator.activity(), MobileSignService.class);
+        intent.putExtra(CREATE_SIGNATURE_REQUEST, toJson(request));
+        intent.putExtra(ACCESS_TOKEN_PASS, SignLib.accessTokenPass());
+        intent.putExtra(ACCESS_TOKEN_PATH, SignLib.accessTokenPath());
+        intent.putStringArrayListExtra(CERTIFICATE_CERT_BUNDLE,
+                new ArrayList<>(configurationProvider.getCertBundle()));
+        navigator.activity().startService(intent);
+
     }
-};
+}
+```
 
-// register receiver to get callbacks from the Mobile-ID service
-context.registerReceiver(receiver, new IntentFilter(MobileSignConstants.MID_BROADCAST_ACTION));
+##### Details
 
-// prepare the request object
-MobileCreateSignatureRequest request = new MobileCreateSignatureRequest();
-request.setFormat("BDOC");
-request.setVersion("2.1");
-request.setMessagingMode("asynchClientServer");
-request.setServiceName("DigiDoc3");
-request.setAsyncConfiguration(0);
-request.setIdCode(personalCode);
-request.setPhoneNr(phoneNo);
-request.setLanguage(language);
-request.setMessageToDisplay("Signing digital document");
-request.setSigningProfile(signingProfile);
-request.setSignatureId(signatureId);
-request.setDatafiles(dataFiles);
+```java
+// Get configurationProvider
+ConfigurationProvider configurationProvider = ((Application) navigator.activity().getApplication()).getConfigurationProvider();
+```
 
-// create and start the Mobile-ID service
-android.content.Intent intent = new Intent(context, MobileSignService.class);
-intent.putExtra(MobileSignConstants.CREATE_SIGNATURE_REQUEST, MobileCreateSignatureRequest.toJson(request));
+```java
+// Set display message
+String displayMessage = "Sign with app";
+```
+
+```java
+// Prepare the request object
+// Container to be signed, RP UUID, Mobile-ID REST url, MID-SK-REST url, user's personal code, user's phone number and message to display are needed
+MobileCreateSignatureRequest request = MobileCreateSignatureRequestHelper
+                .create(container, uuid, configurationProvider.getMidRestUrl(),
+                        configurationProvider.getMidSkRestUrl(), personalCode, phoneNo, displayMessage); 
+```
+
+```java
+// Create and start the Mobile-ID service
+android.content.Intent intent = new Intent(navigator.activity(), MobileSignService.class);
+intent.putExtra(CREATE_SIGNATURE_REQUEST, toJson(request));
 intent.putExtra(ACCESS_TOKEN_PASS, SignLib.accessTokenPass());
 intent.putExtra(ACCESS_TOKEN_PATH, SignLib.accessTokenPath());
-context.startService(intent);
-
-// stop listening for Mobile-ID results, call this in onDestroy for example
-context.unregisterReceiver(receiver);
+intent.putStringArrayListExtra(CERTIFICATE_CERT_BUNDLE, new ArrayList<>(configurationProvider.getCertBundle()));
+navigator.activity().startService(intent);
 ```
