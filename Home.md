@@ -1,4 +1,4 @@
-Android application that allows signing containers with Mobile-ID and ID-card 
+Android application that allows signing containers with Mobile-ID, Smart-ID and ID-card 
 and encrypting/decrypting containers with ID-card.
 
 ## Application

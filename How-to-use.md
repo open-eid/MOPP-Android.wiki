@@ -62,7 +62,15 @@
 * Android 6+ (API Level 23)
 * Gradle 5.5 with Android Gradle plugin version 3.4.2
 * Internet access to external verification services:
-  * OCSP (Online Certificate Status Protocol) - http://ocsp.sk.ee
+  * OCSP (Online Certificate Status Protocol) - http://ocsp.sk.ee, http://aia.sk.ee/esteid2018 and http://aia.sk.ee/eid2016
   * EU List of eIDAS Trusted Lists (LOTL) - https://ec.europa.eu/tools/lotl/eu-lotl.xml
   * EE Trusted list - https://sr.riik.ee/tsl/estonian-tsl.xml (other countries' TSL files can also be used to verify signatures. All countries' TSL file URLs can be found in EU List of eIDAS Trusted Lists (LOTL))
   * TSA (Time Stamping Authority) - http://tsa.sk.ee
+  * Central configuration management - https://id.eesti.ee/config.json
+  * Time-stamping service -  http://dd-at.ria.ee/tsa
+  * Mobile-ID service - https://dd-mid.ria.ee/mid-api
+  * Smart-ID service - https://dd-sid.ria.ee/v1
+  * SiVa – Signature validation service - https://siva.eesti.ee/V3/validate
+  * LDAP (Searching for certificates in LDAP catalogue) - ldap.sk.ee port 389
+  * LDAP (Searching for institutions’ certificates in LDAP catalogue) - ldaps://k3.ldap.sk.ee port 636
+  * LDAP (Searching for individuals’ certificates in LDAP catalogue) - ldaps://esteid.ldap.sk.ee port 636
