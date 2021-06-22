@@ -1,3 +1,5 @@
+Before building the source code, please check the requirements: [Requirements to use RIA DigiDoc](https://github.com/open-eid/MOPP-Android/wiki/How-to-use#requirements)
+
 You can build the project from the command line like any other Android project.
 See [Build your app from the command line](https://developer.android.com/studio/build/building-cmdline).
 
