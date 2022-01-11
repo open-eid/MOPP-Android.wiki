@@ -57,10 +57,10 @@
 * [DDOC specification](https://www.id.ee/wp-content/uploads/2020/08/digidoc_format_1.3.pdf)
 
 # Requirements
-* Java **8**
+* Java **11**
 * Android Studio
-* Android 6+ (API Level 23)
-* Gradle 5.5 with Android Gradle plugin version 3.4.2
+* Android 8+ (API Level 26)
+* Gradle 7.0.3 with Android Gradle plugin version 7.0
 * Internet access to external verification services:
   * OCSP (Online Certificate Status Protocol) - http://ocsp.sk.ee, http://aia.sk.ee/esteid2018 and http://aia.sk.ee/eid2016
   * EU List of eIDAS Trusted Lists (LOTL) - https://ec.europa.eu/tools/lotl/eu-lotl.xml
